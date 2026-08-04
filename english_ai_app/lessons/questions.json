@@ -1,0 +1,109 @@
+[
+  {
+    "id": 1,
+    "category": "company",
+    "skill": "future",
+    "type": "speaking",
+    "question_text": "「資料を今日中に送ります」を英語で答えてください。",
+    "accepted_answers": [
+      "I will send the document by the end of today.",
+      "I'll send the document by the end of today.",
+      "I will send the materials today."
+    ],
+    "explanation": "未来の予定なので will を使えます。by the end of today は「今日中に」です。"
+  },
+  {
+    "id": 2,
+    "category": "company",
+    "skill": "meeting",
+    "type": "writing",
+    "question_text": "「会議は午後3時に始まります」を英語で答えてください。",
+    "accepted_answers": [
+      "The meeting starts at 3 p.m.",
+      "The meeting will start at 3 p.m."
+    ],
+    "explanation": "決まった予定は現在形 starts でも表せます。"
+  },
+  {
+    "id": 3,
+    "category": "company",
+    "skill": "request",
+    "type": "speaking",
+    "question_text": "「もう一度説明していただけますか」を英語で答えてください。",
+    "accepted_answers": [
+      "Could you explain that again?",
+      "Could you explain it again?",
+      "Could you go over that again?"
+    ],
+    "explanation": "Could you ...? は丁寧な依頼表現です。"
+  },
+  {
+    "id": 4,
+    "category": "toeic",
+    "skill": "part5",
+    "type": "writing",
+    "question_text": "空欄を埋めてください: She ___ to the office yesterday.",
+    "accepted_answers": [
+      "went"
+    ],
+    "explanation": "yesterday があるので、go の過去形 went を使います。"
+  },
+  {
+    "id": 5,
+    "category": "toeic",
+    "skill": "preposition",
+    "type": "writing",
+    "question_text": "空欄を埋めてください: The meeting starts ___ 10 a.m.",
+    "accepted_answers": [
+      "at"
+    ],
+    "explanation": "時刻の前には at を使います。"
+  },
+  {
+    "id": 6,
+    "category": "toeic",
+    "skill": "article",
+    "type": "writing",
+    "question_text": "空欄を埋めてください: He is ___ engineer.",
+    "accepted_answers": [
+      "an"
+    ],
+    "explanation": "engineer は母音で始まるため an を使います。"
+  },
+  {
+    "id": 7,
+    "category": "daily",
+    "skill": "restaurant",
+    "type": "speaking",
+    "question_text": "「おすすめは何ですか」を英語で答えてください。",
+    "accepted_answers": [
+      "What do you recommend?",
+      "What would you recommend?"
+    ],
+    "explanation": "レストランで自然に使える表現です。"
+  },
+  {
+    "id": 8,
+    "category": "daily",
+    "skill": "travel",
+    "type": "speaking",
+    "question_text": "「駅へはどうやって行けばいいですか」を英語で答えてください。",
+    "accepted_answers": [
+      "How can I get to the station?",
+      "How do I get to the station?"
+    ],
+    "explanation": "How can I get to ...? で行き方を尋ねられます。"
+  },
+  {
+    "id": 9,
+    "category": "daily",
+    "skill": "past",
+    "type": "writing",
+    "question_text": "「昨日、友達と映画を見ました」を英語で答えてください。",
+    "accepted_answers": [
+      "I watched a movie with my friend yesterday.",
+      "I saw a movie with my friend yesterday."
+    ],
+    "explanation": "yesterday があるので過去形 watched / saw を使います。"
+  }
+]

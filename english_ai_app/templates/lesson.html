@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}レッスン | English Step{% endblock %}
+{% block content %}
+<section class="lesson-header">
+    <a href="{{ url_for('home') }}">← 戻る</a>
+    <span>{{ index + 1 }} / {{ total }}</span>
+</section>
+
+<div class="lesson-progress">
+    <div style="width: {{ ((index + 1) / total * 100) | round }}%"></div>
+</div>
+
+<section class="question-card">
+    <span class="badge">{{ question["type"] }}</span>
+    <h1>{{ question["question_text"] }}</h1>
+
+    <form method="post" action="{{ url_for('check') }}">
+        <input type="hidden" name="question_id" value="{{ question['id'] }}">
+        <input type="hidden" name="category" value="{{ category }}">
+        <input type="hidden" name="index" value="{{ index }}">
+
+        <label for="answer">あなたの答え</label>
+        <textarea id="answer" name="answer" rows="4" required placeholder="英語で入力してください"></textarea>
+
+        <div class="button-row">
+            <button type="button" class="secondary-button" onclick="startSpeechRecognition()">
+                🎤 音声入力
+            </button>
+            <button type="button" class="secondary-button" onclick="speakQuestionAnswer('{{ question['accepted_answers'][0] | replace("'", "\\'") }}')">
+                🔊 模範音声
+            </button>
+        </div>
+
+        <button class="primary-button" type="submit">答え合わせ</button>
+    </form>
+
+    <p id="speech-status" class="muted"></p>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}結果 | English Step{% endblock %}
+{% block content %}
+<section class="result-card {{ 'correct' if is_correct else 'incorrect' }}">
+    <div class="result-icon">{{ '✅' if is_correct else '✍️' }}</div>
+    <h1>{{ '正解！' if is_correct else 'もう少し！' }}</h1>
+
+    <div class="answer-box">
+        <span>あなたの答え</span>
+        <p>{{ answer }}</p>
+    </div>
+
+    <div class="answer-box">
+        <span>模範解答</span>
+        <p>{{ question["accepted_answers"][0] }}</p>
+    </div>
+
+    <div class="feedback-box">
+        <strong>{{ feedback }}</strong>
+        <p>{{ question["explanation"] }}</p>
+    </div>
+
+    <button class="secondary-button" onclick="speakQuestionAnswer('{{ question['accepted_answers'][0] | replace("'", "\\'") }}')">
+        🔊 模範解答を聞く
+    </button>
+
+    {% if next_index < 3 %}
+        <a class="primary-link" href="{{ url_for('lesson', category=category, index=next_index) }}">次の問題</a>
+    {% else %}
+        <a class="primary-link" href="{{ url_for('home') }}">ホームに戻る</a>
+    {% endif %}
+</section>
+{% endblock %}

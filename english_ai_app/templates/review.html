@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}復習 | English Step{% endblock %}
+{% block content %}
+<section>
+    <h1>間違えた問題の復習</h1>
+    {% if mistakes %}
+        <div class="review-list">
+        {% for item in mistakes %}
+            <article class="review-card">
+                <span class="badge">{{ item["category"] }} / {{ item["skill"] }}</span>
+                <h3>{{ item["question_text"] }}</h3>
+                <p><strong>あなたの答え:</strong> {{ item["answer"] }}</p>
+                <p><strong>模範解答:</strong> {{ item["sample_answer"] }}</p>
+                <small>{{ item["created_at"] }}</small>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">復習対象はありません。</p>
+    {% endif %}
+</section>
+{% endblock %}

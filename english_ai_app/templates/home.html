@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}ホーム | English Step{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>今日も英語を一歩ずつ</h1>
+    <p>会社英語・TOEIC・日常会話を練習できます。</p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span>⭐ XP</span>
+        <strong>{{ user["xp"] }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>🏆 レベル</span>
+        <strong>{{ level }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>🔥 ストリーク</span>
+        <strong>{{ user["streak"] }}日</strong>
+    </div>
+</section>
+
+<section class="progress-card">
+    <div class="progress-label">
+        <span>次のレベルまで</span>
+        <span>{{ progress }}/100 XP</span>
+    </div>
+    <div class="progress">
+        <div class="progress-bar" style="width: {{ progress }}%"></div>
+    </div>
+</section>
+
+<section>
+    <h2>学習コース</h2>
+    <div class="course-grid">
+        <a class="course-card" href="{{ url_for('lesson', category='company') }}">
+            <span class="course-icon">💼</span>
+            <h3>会社英語</h3>
+            <p>会議、依頼、資料送付など</p>
+        </a>
+        <a class="course-card" href="{{ url_for('lesson', category='toeic') }}">
+            <span class="course-icon">📚</span>
+            <h3>TOEIC</h3>
+            <p>文法、語彙、Part 5対策</p>
+        </a>
+        <a class="course-card" href="{{ url_for('lesson', category='daily') }}">
+            <span class="course-icon">🌎</span>
+            <h3>日常会話</h3>
+            <p>旅行、食事、友達との会話</p>
+        </a>
+    </div>
+</section>
+
+<section class="weak-section">
+    <h2>苦手な項目</h2>
+    {% if weak_points %}
+        <ul class="weak-list">
+            {% for item in weak_points %}
+            <li>
+                <span>{{ item["skill"] }}</span>
+                <strong>{{ item["mistakes"] }}回</strong>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">まだ記録がありません。問題を解くと自動で表示されます。</p>
+    {% endif %}
+</section>
+
+<form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('学習履歴をリセットしますか？');">
+    <button class="danger-button" type="submit">学習履歴をリセット</button>
+</form>
+{% endblock %}
